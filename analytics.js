@@ -20,7 +20,10 @@
     };
 
     if (/amazon\.com$/i.test(url.hostname) || /\.amazon\.com$/i.test(url.hostname)) {
-      window.sfTrack('amazon_click', details);
+      window.sfTrack('amazon_click', {
+        ...details,
+        ...(link.dataset.ctaLocation ? { cta_location: link.dataset.ctaLocation } : {})
+      });
     } else if (/\/read\.html$/i.test(url.pathname)) {
       window.sfTrack('preview_click', details);
     } else if (/\/characters\.html$/i.test(url.pathname)) {
